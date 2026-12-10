@@ -1,67 +1,60 @@
-{%- liquid
-  assign menu_count = 0
-  for block in section.blocks
-    if block.type == 'menu'
-      assign menu_count = menu_count | plus: 1
-    endif
-  endfor
-  if menu_count == 0
-    assign menu_count = 1
-  endif
--%}
 <footer class="footer">
   <div class="page-width">
-    <div class="footer__grid" style="--footer-cols: {{ menu_count }};">
-      <div>
-        <div class="footer__heading">{{ section.settings.brand_heading | default: shop.name }}</div>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}" class="footer__logo">
+          {%- if section.settings.logo != blank -%}
+            {%- assign footer_logo_style = 'width: ' | append: section.settings.logo_width | append: 'px' -%}
+            {{ section.settings.logo | image_url: width: 600 | image_tag: alt: shop.name, widths: '200, 400, 600', sizes: '300px', loading: 'lazy', style: footer_logo_style }}
+          {%- else -%}
+            {{ section.settings.brand_heading | default: shop.name }}
+          {%- endif -%}
+        </a>
         {%- if section.settings.brand_text != blank -%}
           <div class="rte subtext">{{ section.settings.brand_text }}</div>
         {%- endif -%}
-        <div class="footer__social">
-          {%- assign socials = 'instagram,tiktok,facebook,pinterest,youtube' | split: ',' -%}
-          {%- for s in socials -%}
-            {%- assign key = 'social_' | append: s -%}
-            {%- if settings[key] != blank -%}
-              <a href="{{ settings[key] }}" target="_blank" rel="noopener">
-                {% render 'icon', name: s %}
-                <span class="visually-hidden">{{ s | capitalize }}</span>
-              </a>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
       </div>
 
       {%- for block in section.blocks -%}
-        {%- case block.type -%}
-          {%- when 'menu' -%}
-            <div {{ block.shopify_attributes }}>
-              <div class="footer__heading">{{ block.settings.heading | escape }}</div>
-              <ul>
-                {%- for link in block.settings.menu.links -%}
-                  <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
-                {%- endfor -%}
-              </ul>
-            </div>
-          {%- when 'newsletter' -%}
-            <div {{ block.shopify_attributes }}>
-              <div class="footer__heading">{{ block.settings.heading | escape }}</div>
-              {%- if block.settings.text != blank -%}
-                <div class="rte subtext">{{ block.settings.text }}</div>
-              {%- endif -%}
-              {%- form 'customer', class: 'newsletter-form', id: 'FooterNewsletter' -%}
-                <input type="hidden" name="contact[tags]" value="newsletter">
-                <label class="visually-hidden" for="FooterEmail">{{ 'general.newsletter.email' | t }}</label>
-                <input class="input" id="FooterEmail" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'general.newsletter.email' | t }}">
-                <button class="button" type="submit">{{ 'general.newsletter.subscribe' | t }}</button>
-              {%- if form.posted_successfully? -%}<p style="flex-basis: 100%; margin: .5rem 0 0">{{ 'general.newsletter.success' | t }}</p>{%- endif -%}
-    {%- endform -%}
-            </div>
-        {%- endcase -%}
+        <div {{ block.shopify_attributes }}>
+          <div class="footer__heading">{{ block.settings.heading | escape }}</div>
+          <ul>
+            {%- for link in block.settings.menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
       {%- endfor -%}
+
+      {%- capture social_links -%}
+        {%- assign socials = 'instagram,tiktok,facebook,pinterest,youtube' | split: ',' -%}
+        {%- for s in socials -%}
+          {%- assign key = 'social_' | append: s -%}
+          {%- if settings[key] != blank -%}
+            <a class="icon-button icon-button--round icon-button--outline" href="{{ settings[key] }}" target="_blank" rel="noopener">
+              {% render 'icon', name: s %}
+              <span class="visually-hidden">{{ s | capitalize }}</span>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if social_links != blank -%}
+        <div>
+          <div class="footer__heading">{{ section.settings.social_heading | escape }}</div>
+          <div class="footer__social">{{ social_links }}</div>
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="footer__bottom">
-      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}. {{ powered_by_link }}</span>
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ section.settings.copyright | escape }}</span>
+      <ul class="footer__legal">
+        {%- for policy in shop.policies -%}
+          {%- if policy.title contains 'Privacy' or policy.title contains 'Terms' or policy.title contains 'Refund' or policy.title contains 'Shipping' -%}
+            <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
       {%- if section.settings.show_payment_icons -%}
         <ul class="payment-icons">
           {%- for type in shop.enabled_payment_types -%}
@@ -79,9 +72,13 @@
   "class": "footer-section",
   "max_blocks": 4,
   "settings": [
-    { "type": "text", "id": "brand_heading", "label": "Heading" },
-    { "type": "richtext", "id": "brand_text", "label": "Text", "default": "<p>Clean, effective skincare made for every day.</p>" },
-    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 80, "max": 300, "step": 10, "unit": "px", "default": 200 },
+    { "type": "text", "id": "brand_heading", "label": "Heading (when no logo)" },
+    { "type": "richtext", "id": "brand_text", "label": "Tagline", "default": "<p>Beauty • Care • Confidence</p>" },
+    { "type": "text", "id": "social_heading", "label": "Social heading", "default": "Follow Us", "info": "Add links in Theme settings > Social media." },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "default": "All rights reserved." },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": false }
   ],
   "blocks": [
     {
@@ -91,16 +88,8 @@
         { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
         { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
       ]
-    },
-    {
-      "type": "newsletter",
-      "name": "Newsletter",
-      "limit": 1,
-      "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Join the list" },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>New launches, skin tips and early access to offers.</p>" }
-      ]
     }
-  ]
+  ],
+  "presets": [{ "name": "Footer" }]
 }
 {% endschema %}

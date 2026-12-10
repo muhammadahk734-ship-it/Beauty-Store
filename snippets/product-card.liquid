@@ -1,5 +1,6 @@
 {%- comment -%}
-  Product card. Accepts: product (product object, may be blank for placeholder), index (number)
+  Product card. Accepts: product (may be blank for a placeholder), index (number), show_add (boolean)
+  Ratings only appear when the product has a real reviews.rating metafield (filled by a reviews app).
 {%- endcomment -%}
 <div class="card" style="--card-ratio: {{ settings.card_image_ratio }};">
   <div class="card__media">
@@ -29,10 +30,18 @@
       {{ 'product-1' | placeholder_svg_tag }}
     {%- endif -%}
     {%- if product != blank -%}
+      {%- assign tags_down = product.tags | join: ',' | downcase | split: ',' -%}
       {%- if product.available == false -%}
         <span class="card__badge">{{ 'products.product.sold_out' | t }}</span>
       {%- elsif product.compare_at_price_min > product.price_min -%}
         <span class="card__badge card__badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- elsif tags_down contains 'bestseller' -%}
+        <span class="card__badge card__badge--accent">{{ 'lavender.bestseller' | t }}</span>
+      {%- endif -%}
+      {%- if settings.wishlist_page != blank -%}
+        <button class="card__wishlist" type="button" data-wishlist-toggle="{{ product.handle }}" aria-pressed="false" aria-label="{{ 'lavender.wishlist_add' | t }}">
+          {% render 'icon', name: 'heart' %}
+        </button>
       {%- endif -%}
     {%- endif -%}
   </div>
@@ -49,6 +58,30 @@
     </h3>
     {%- if product != blank -%}
       {% render 'price', product: product %}
+      {%- assign rating = product.metafields.reviews.rating.value -%}
+      {%- if rating != blank -%}
+        {%- assign rating_count = product.metafields.reviews.rating_count | default: 0 -%}
+        {%- assign rating_pct = rating.rating | times: 100.0 | divided_by: rating.scale_max -%}
+        <div class="rating" title="{{ rating.rating | round: 1 }} / {{ rating.scale_max }}">
+          {% render 'stars', percent: rating_pct %}
+          <span class="visually-hidden">{{ rating.rating | round: 1 }} / {{ rating.scale_max }}</span>
+          {%- if rating_count > 0 -%}<span class="rating__count">{{ 'lavender.reviews_count' | t: count: rating_count }}</span>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if show_add -%}
+        {%- if product.available and product.has_only_default_variant -%}
+          {%- form 'product', product, class: 'card__add' -%}
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button class="button button--soft button--full" type="submit">
+              {% render 'icon', name: 'cart' %} {{ 'products.product.add_to_cart' | t }}
+            </button>
+          {%- endform -%}
+        {%- elsif product.available -%}
+          <a class="button button--soft button--full card__add" href="{{ product.url }}">
+            {% render 'icon', name: 'cart' %} {{ 'products.product.choose_options' | t }}
+          </a>
+        {%- endif -%}
+      {%- endif -%}
     {%- endif -%}
   </div>
 </div>

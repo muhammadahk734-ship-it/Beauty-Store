@@ -38,12 +38,17 @@
         --color-bg: {{ settings.color_background }};
         --color-surface: {{ settings.color_surface }};
         --color-text: {{ settings.color_text }};
-        --color-muted: {{ settings.color_text | color_mix: settings.color_background, 62 }};
-        --color-border: {{ settings.color_text | color_mix: settings.color_background, 14 }};
+        --color-muted: {{ settings.color_text | color_mix: settings.color_background, 72 }};
+        --color-border: {{ settings.color_text | color_mix: settings.color_background, 10 }};
         --color-accent: {{ settings.color_accent }};
         --color-button: {{ settings.color_button }};
         --color-button-text: {{ settings.color_button_text }};
         --color-sale: {{ settings.color_sale }};
+        --color-heading: {{ settings.color_heading }};
+        --color-card: {{ settings.color_card }};
+        --color-media: {{ settings.color_media }};
+        --color-announcement: {{ settings.color_announcement }};
+        --color-star: {{ settings.color_star }};
 
         --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
         --font-heading-weight: {{ heading_font.weight }};
@@ -61,6 +66,7 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'lavender.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
     <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 
@@ -77,5 +83,29 @@
     </main>
 
     {% sections 'footer-group' %}
+
+    {% section 'cart-drawer' %}
+
+    {%- if settings.whatsapp_number != blank -%}
+      {%- assign wa_number = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' -%}
+      <a class="whatsapp-button" href="https://wa.me/{{ wa_number }}" target="_blank" rel="noopener">
+        {% render 'icon', name: 'whatsapp' %}
+        <span class="visually-hidden">{{ 'lavender.whatsapp' | t }}</span>
+      </a>
+    {%- endif -%}
+
+    <script>
+      window.theme = {
+        routes: { root: {{ routes.root_url | json }}, cart: {{ routes.cart_url | json }}, search: {{ routes.search_url | json }} },
+        moneyFormat: {{ shop.money_format | json }},
+
+        strings: {
+          wishlistAdd: {{ 'lavender.wishlist_add' | t | json }},
+          wishlistRemove: {{ 'lavender.wishlist_remove' | t | json }},
+          wishlistEmpty: {{ 'lavender.wishlist_empty' | t | json }},
+          noResults: {{ 'lavender.no_results' | t | json }}
+        }
+      };
+    </script>
   </body>
 </html>

@@ -59,7 +59,8 @@
       "quantity": "Quantity",
       "tax_included": "Taxes included.",
       "shipping_at_checkout": "Shipping calculated at checkout.",
-      "added": "Added to your cart"
+      "added": "Added to your cart",
+      "choose_options": "Choose options"
     }
   },
   "collections": {
@@ -186,5 +187,31 @@
       "print": "Print this gift card",
       "shop_link": "Visit online store"
     }
+  },
+  "lavender": {
+    "wishlist_add": "Add to wishlist",
+    "wishlist_remove": "Remove from wishlist",
+    "wishlist": "Wishlist",
+    "wishlist_empty": "Your wishlist is empty.",
+    "previous": "Previous",
+    "next": "Next",
+    "slide": "Slide {{ number }}",
+    "all_products": "All products",
+    "sort": "Sort by",
+    "price_low": "Price: low to high",
+    "price_high": "Price: high to low",
+    "featured": "Featured",
+    "bestseller": "Bestseller",
+    "reviews_count": "({{ count }})",
+    "whatsapp": "Chat on WhatsApp",
+    "cart_title": "Your cart",
+    "cart_empty": "Your cart is empty.",
+    "checkout": "Checkout",
+    "view_cart": "View cart",
+    "subtotal": "Subtotal",
+    "shipping_remaining": "You're {{ amount }} away from free shipping",
+    "shipping_unlocked": "You've unlocked free shipping!",
+    "no_results": "No products found.",
+    "view_all_results": "View all results"
   }
 }

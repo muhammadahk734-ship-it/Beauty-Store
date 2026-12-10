@@ -1,0 +1,45 @@
+<div class="trust-strip{% if section.settings.overlap %} trust-strip--overlap{% endif %}">
+  <div class="page-width">
+    <ul class="trust-strip__list">
+      {%- for block in section.blocks -%}
+        <li class="trust-strip__item" {{ block.shopify_attributes }}>
+          <span class="trust-strip__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <span>
+            <strong>{{ block.settings.title | escape }}</strong>
+            {%- if block.settings.text != blank -%}<span class="subtext">{{ block.settings.text | escape }}</span>{%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.show_assurance and settings.assurance_text != blank -%}
+      <div class="assurance-note assurance-note--center rte">{{ settings.assurance_text }}</div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust strip",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "checkbox", "id": "overlap", "label": "Overlap the section above", "default": true },
+    { "type": "checkbox", "id": "show_assurance", "label": "Show delivery & returns note", "default": true, "info": "Text comes from Theme settings > Store extras." }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "diamond", "options": [
+          { "value": "diamond", "label": "Diamond" }, { "value": "leaf", "label": "Leaf" }, { "value": "truck", "label": "Truck" },
+          { "value": "support", "label": "Support" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" },
+          { "value": "sparkle", "label": "Sparkle" }, { "value": "gift", "label": "Gift" }
+        ] },
+        { "type": "text", "id": "title", "label": "Title", "default": "Premium Quality" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Only the best" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Trust strip", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

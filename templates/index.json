@@ -1,180 +1,254 @@
 {
   "sections": {
     "hero": {
-      "type": "hero",
+      "type": "hero-slider",
+      "settings": {
+        "label": "Featured",
+        "autoplay_seconds": 6
+      },
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "s1": {
+          "type": "slide",
           "settings": {
-            "heading": "Skin that feels clear, calm and cared for"
+            "image": "shopify://shop_images/tFGSVSbZX_pjbVQf7km0tDYBdUYEd3VO.jpg",
+            "eyebrow": "BEAUTY IN HARMONY",
+            "heading": "Glow Naturally,",
+            "heading_line2": "Feel",
+            "heading_accent": "Beautiful",
+            "text": "<p>Premium skincare & beauty essentials for your everyday glow.</p>",
+            "button_label": "Explore Collection",
+            "button_link": "shopify://collections/all"
           }
         },
-        "text": {
-          "type": "text",
+        "s2": {
+          "type": "slide",
           "settings": {
-            "text": "<p>Serums, sunscreen and beauty tools chosen for real results — gentle enough for every day.</p>"
+            "image": "shopify://shop_images/Z-lZb0blgP0gKkfjfMZZEv7sHiHSc4gn.jpg",
+            "eyebrow": "PEPTIDE CARE",
+            "heading": "Smooth, Firm,",
+            "heading_line2": "Simply",
+            "heading_accent": "Radiant",
+            "text": "<p>Our Peptide Anti-Aging Serum for an easy daily routine.</p>",
+            "button_label": "Shop Serums",
+            "button_link": "shopify://collections/serums"
           }
         },
-        "buttons": {
-          "type": "buttons",
+        "s3": {
+          "type": "slide",
           "settings": {
-            "label_1": "Shop bestsellers",
-            "link_1": "shopify://collections/all",
-            "label_2": "Explore serums",
-            "link_2": "shopify://collections/serums"
+            "image": "shopify://shop_images/ymHFhqhhk8id8LHT6JxCt_0PagJMoU-A.jpg",
+            "eyebrow": "EVERYDAY ESSENTIALS",
+            "heading": "Care That",
+            "heading_line2": "Feels",
+            "heading_accent": "Gentle",
+            "text": "<p>Skincare and beauty tools chosen for your routine.</p>",
+            "button_label": "Shop Skin Care",
+            "button_link": "shopify://collections/skin-care"
           }
         }
       },
       "block_order": [
-        "heading",
-        "text",
-        "buttons"
-      ],
-      "settings": {
-        "layout": "split",
-        "height": 80,
-        "image": "shopify://shop_images/tFGSVSbZX_pjbVQf7km0tDYBdUYEd3VO.jpg"
-      }
+        "s1",
+        "s2",
+        "s3"
+      ]
     },
-    "features": {
-      "type": "features",
+    "trust": {
+      "type": "trust-strip",
+      "settings": {
+        "overlap": true,
+        "show_assurance": true
+      },
       "blocks": {
-        "f1": {
-          "type": "feature",
+        "t1": {
+          "type": "item",
+          "settings": {
+            "icon": "diamond",
+            "title": "Premium Quality",
+            "text": "Only the best"
+          }
+        },
+        "t2": {
+          "type": "item",
           "settings": {
             "icon": "leaf",
-            "title": "Curated skincare",
-            "text": "Serums, sunscreen and everyday essentials."
+            "title": "Gentle Care",
+            "text": "Chosen for everyday use"
+          }
+        },
+        "t3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Reliable Shipping",
+            "text": "Delivered to your door"
+          }
+        },
+        "t4": {
+          "type": "item",
+          "settings": {
+            "icon": "support",
+            "title": "Dedicated Support",
+            "text": "Here to help"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4"
+      ]
+    },
+    "bestsellers": {
+      "type": "product-tabs",
+      "settings": {
+        "heading": "Best Sellers",
+        "subheading": "Our most loved beauty essentials.",
+        "limit": 8,
+        "columns": 4,
+        "show_sort": true
+      },
+      "blocks": {
+        "f1": {
+          "type": "filter",
+          "settings": {
+            "collection": "skin-care",
+            "label": "Skincare"
           }
         },
         "f2": {
-          "type": "feature",
+          "type": "filter",
           "settings": {
-            "icon": "sparkle",
-            "title": "Beauty tools",
-            "text": "Devices that upgrade your routine."
+            "collection": "serums",
+            "label": "Serums"
           }
         },
         "f3": {
-          "type": "feature",
+          "type": "filter",
           "settings": {
-            "icon": "heart",
-            "title": "Here to help",
-            "text": "Questions? Our team is happy to help."
-          }
-        },
-        "f4": {
-          "type": "feature",
-          "settings": {
-            "icon": "shield",
-            "title": "Secure checkout",
-            "text": "Encrypted, trusted payments."
+            "collection": "e-beauty",
+            "label": "Beauty Tools"
           }
         }
       },
       "block_order": [
         "f1",
         "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "surface": true
-      }
+        "f3"
+      ]
     },
-    "bestsellers": {
-      "type": "featured-collection",
+    "banners": {
+      "type": "promo-banners",
+      "settings": {},
+      "blocks": {
+        "b1": {
+          "type": "banner",
+          "settings": {
+            "background": "#E2C4D3",
+            "image": "shopify://shop_images/6-4otb1k4fwGjOsUI3mvO-_Hj6G-u7zk.jpg",
+            "eyebrow": "",
+            "heading": "New Arrivals",
+            "text": "Discover our latest beauty range.",
+            "button_label": "Shop New",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "b2": {
+          "type": "banner",
+          "settings": {
+            "background": "#EAD1DC",
+            "image": "shopify://shop_images/sgPK93c92BlTiPjKFAKRssXawZVi0NBx.jpg",
+            "eyebrow": "MOST WANTED",
+            "heading": "Beauty Essentials For Every You",
+            "text": "Simple. Effective. Timeless.",
+            "button_label": "Shop Bestsellers",
+            "button_link": "shopify://collections/skin-care"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2"
+      ]
+    },
+    "reviews": {
+      "type": "reviews",
       "settings": {
-        "heading": "Bestsellers",
-        "limit": 4,
-        "columns": 3,
-        "show_view_all": true
-      }
+        "eyebrow": "Real Reviews",
+        "heading": "What Our Customers Say",
+        "text": "Real people. Real results.",
+        "verified_label": "Verified Buyer"
+      },
+      "blocks": {},
+      "block_order": []
     },
     "categories": {
-      "type": "collection-list",
+      "type": "category-slider",
+      "settings": {
+        "heading": "Shop by Category",
+        "subheading": "Find your beauty essentials."
+      },
       "blocks": {
         "c1": {
           "type": "collection",
           "settings": {
-            "collection": "serums",
-            "image": "shopify://shop_images/6-4otb1k4fwGjOsUI3mvO-_Hj6G-u7zk.jpg"
+            "collection": "skin-care",
+            "title": "Skincare",
+            "image": "shopify://shop_images/49ccde56-8149-4853-b192-2008c4d7cac5.jpg"
           }
         },
         "c2": {
           "type": "collection",
           "settings": {
-            "collection": "skin-care",
-            "image": "shopify://shop_images/49ccde56-8149-4853-b192-2008c4d7cac5.jpg"
+            "collection": "serums",
+            "image": "shopify://shop_images/tFGSVSbZX_pjbVQf7km0tDYBdUYEd3VO.jpg"
           }
         },
         "c3": {
           "type": "collection",
           "settings": {
             "collection": "e-beauty",
-            "title": "Beauty tools",
+            "title": "Beauty Tools",
             "image": "shopify://shop_images/1618824117534.jpg"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "collection": "frontpage",
+            "title": "Featured",
+            "image": "shopify://shop_images/9b04d23b-c3be-4bb5-a59f-baec0000e7be.jpg"
           }
         }
       },
       "block_order": [
         "c1",
         "c2",
-        "c3"
-      ],
-      "settings": {
-        "heading": "Shop by category",
-        "columns": 3,
-        "surface": true
-      }
+        "c3",
+        "c4"
+      ]
     },
-    "story": {
-      "type": "image-with-text",
-      "blocks": {
-        "heading": {
-          "type": "heading",
-          "settings": {
-            "heading": "Made to be gentle"
-          }
-        },
-        "text": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Every product at Hanicosell is chosen with care, for comfort and real results.</p>"
-          }
-        },
-        "button": {
-          "type": "button",
-          "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all"
-          }
-        }
-      },
-      "block_order": [
-        "heading",
-        "text",
-        "button"
-      ],
+    "offer": {
+      "type": "offer-newsletter",
       "settings": {
-        "image_position": "left",
-        "image": "shopify://shop_images/sgPK93c92BlTiPjKFAKRssXawZVi0NBx.jpg"
-      }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "heading": "Join the Hanicosell list",
-        "text": "<p>Sign up for skincare tips and new arrivals.</p>"
+        "background": "#F5E4EC",
+        "offer_eyebrow": "Special Offer",
+        "offer_heading": "",
+        "offer_text": "",
+        "offer_button_label": "Claim Offer",
+        "heading": "Join Our Beauty Journey",
+        "text": "Get exclusive offers, beauty tips and more."
       }
     }
   },
   "order": [
     "hero",
-    "features",
+    "trust",
     "bestsellers",
+    "banners",
+    "reviews",
     "categories",
-    "story",
-    "newsletter"
+    "offer"
   ]
 }

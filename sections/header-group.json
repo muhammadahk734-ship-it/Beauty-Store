@@ -13,8 +13,9 @@
       "type": "header",
       "settings": {
         "menu": "main-menu",
-        "logo_width": 170,
-        "logo": "shopify://shop_images/hanicosell-shopify-header-logo.png"
+        "logo_width": 180,
+        "logo": "shopify://shop_images/hanicosell-shopify-header-logo.png",
+        "overlay": true
       }
     }
   },

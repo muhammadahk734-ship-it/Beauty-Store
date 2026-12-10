@@ -1,0 +1,79 @@
+{%- liquid
+  assign source = section.settings.collection
+  if source == blank
+    assign source = collections.all
+  endif
+-%}
+<section class="section product-tabs" data-product-filter>
+  <div class="page-width">
+    <div class="product-tabs__header">
+      <div class="title-block">
+        <h2 class="title-line">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="subtext">{{ section.settings.subheading | escape }}</p>{%- endif -%}
+      </div>
+      <div class="filter-pills" role="toolbar" aria-label="{{ section.settings.heading | escape }}">
+        <button type="button" class="pill is-active" data-filter="all" aria-pressed="true">{{ 'lavender.all_products' | t }}</button>
+        {%- for block in section.blocks -%}
+          {%- if block.settings.collection != blank -%}
+            <button type="button" class="pill" data-filter="{{ block.settings.collection.handle }}" aria-pressed="false" {{ block.shopify_attributes }}>
+              {{- block.settings.label | default: block.settings.collection.title | escape -}}
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if section.settings.show_sort -%}
+          <label class="pill pill--select">
+            <span class="visually-hidden">{{ 'lavender.sort' | t }}</span>
+            <select data-filter-sort>
+              <option value="">{{ 'lavender.featured' | t }}</option>
+              <option value="asc">{{ 'lavender.price_low' | t }}</option>
+              <option value="desc">{{ 'lavender.price_high' | t }}</option>
+            </select>
+            {% render 'icon', name: 'chevron-down' %}
+          </label>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <ul class="grid grid--{{ section.settings.columns }} product-grid" data-filter-grid>
+      {%- if source.products_count > 0 -%}
+        {%- for product in source.products limit: section.settings.limit -%}
+          {%- capture handles -%}{% for c in product.collections %}{{ c.handle }} {% endfor %}{%- endcapture -%}
+          <li data-filter-item data-collections="{{ handles | strip }}" data-price="{{ product.price }}" data-index="{{ forloop.index0 }}">
+            {% render 'product-card', product: product, index: forloop.index0, show_add: true %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          <li>{% render 'product-card', product: blank %}</li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+    <p class="subtext center" data-filter-empty hidden>{{ 'lavender.no_results' | t }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Products with filters",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Best Sellers" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Our most loved beauty essentials." },
+    { "type": "collection", "id": "collection", "label": "Products from", "info": "Leave empty to show all products." },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 4, "max": 24, "step": 1, "default": 8 },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "show_sort", "label": "Show price sort", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "filter",
+      "name": "Filter pill",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Defaults to the collection title." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Products with filters" }]
+}
+{% endschema %}

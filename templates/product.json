@@ -3,17 +3,50 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "title": { "type": "title", "settings": { "show_vendor": false } },
-        "price": { "type": "price" },
-        "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true } },
-        "description": { "type": "description" }
+        "title": {
+          "type": "title",
+          "settings": {
+            "show_vendor": false
+          }
+        },
+        "price": {
+          "type": "price"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true
+          }
+        },
+        "description": {
+          "type": "description"
+        },
+        "assurance": {
+          "type": "assurance",
+          "settings": {}
+        }
       },
-      "block_order": ["title", "price", "buy_buttons", "description"]
+      "block_order": [
+        "title",
+        "price",
+        "buy_buttons",
+        "assurance",
+        "description"
+      ]
     },
     "related": {
       "type": "featured-collection",
-      "settings": { "heading": "You may also like", "collection": "skin-care", "limit": 4, "columns": 4, "surface": true }
+      "settings": {
+        "heading": "You may also like",
+        "collection": "skin-care",
+        "limit": 4,
+        "columns": 4,
+        "surface": true
+      }
     }
   },
-  "order": ["main", "related"]
+  "order": [
+    "main",
+    "related"
+  ]
 }

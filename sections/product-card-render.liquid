@@ -1,0 +1,8 @@
+{%- comment -%} Used by the wishlist page to render cards through the Section Rendering API. {%- endcomment -%}
+<li>{% render 'product-card', product: product, show_add: true %}</li>
+{% schema %}
+{
+  "name": "Product card render",
+  "settings": []
+}
+{% endschema %}

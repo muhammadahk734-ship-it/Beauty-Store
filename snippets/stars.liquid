@@ -1,0 +1,5 @@
+{%- comment -%} Renders 5 stars filled to `percent` (0-100). {%- endcomment -%}
+<span class="rating__stars" style="--rating: {{ percent }}%" aria-hidden="true">
+  <span class="rating__base">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</span>
+  <span class="rating__fill">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</span>
+</span>

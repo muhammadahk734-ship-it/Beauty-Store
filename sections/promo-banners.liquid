@@ -1,0 +1,47 @@
+<section class="section section--tight">
+  <div class="page-width promo-banners">
+    {%- for block in section.blocks -%}
+      <div class="promo-banner" style="--banner-bg: {{ block.settings.background }};" {{ block.shopify_attributes }}>
+        <div class="promo-banner__content">
+          {%- if block.settings.eyebrow != blank -%}<p class="eyebrow">{{ block.settings.eyebrow | escape }}</p>{%- endif -%}
+          <h2 class="promo-banner__heading">{{ block.settings.heading | escape }}</h2>
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            <a class="button" href="{{ block.settings.button_link | default: routes.all_products_collection_url }}">{{ block.settings.button_label | escape }} {% render 'icon', name: 'arrow-right' %}</a>
+          {%- endif -%}
+        </div>
+        <div class="promo-banner__media">
+          {%- if block.settings.image != blank -%}
+            {{ block.settings.image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy', alt: block.settings.image.alt | default: block.settings.heading }}
+          {%- else -%}
+            {{ 'product-2' | placeholder_svg_tag: 'placeholder' }}
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Promo banners",
+  "max_blocks": 2,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Banner",
+      "settings": [
+        { "type": "color", "id": "background", "label": "Background", "default": "#E2C4D3" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "New Arrivals" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Discover our latest beauty range." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop New" },
+        { "type": "url", "id": "button_link", "label": "Button link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Promo banners", "blocks": [{ "type": "banner" }, { "type": "banner" }] }]
+}
+{% endschema %}

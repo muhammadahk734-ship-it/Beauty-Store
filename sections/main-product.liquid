@@ -37,6 +37,10 @@
     <div class="product__info">
       {%- for block in section.blocks -%}
         {%- case block.type -%}
+          {%- when 'assurance' -%}
+            {%- if settings.assurance_text != blank -%}
+              <div class="assurance-note rte" {{ block.shopify_attributes }}>{{ settings.assurance_text }}</div>
+            {%- endif -%}
           {%- when 'title' -%}
             <div {{ block.shopify_attributes }}>
               {%- if block.settings.show_vendor and product.vendor != blank -%}
@@ -172,6 +176,7 @@
     { "type": "title", "name": "Title", "limit": 1, "settings": [ { "type": "checkbox", "id": "show_vendor", "label": "Show vendor", "default": false } ] },
     { "type": "price", "name": "Price", "limit": 1 },
     { "type": "description", "name": "Description", "limit": 1 },
+    { "type": "assurance", "name": "Delivery & returns note", "limit": 1, "settings": [ { "type": "paragraph", "content": "Text comes from Theme settings > Store extras." } ] },
     { "type": "buy_buttons", "name": "Buy buttons", "limit": 1, "settings": [ { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true } ] },
     {
       "type": "collapsible",

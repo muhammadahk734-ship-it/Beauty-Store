@@ -1,0 +1,55 @@
+<section class="section section--tight">
+  <div class="page-width">
+    <div class="offer-banner{% if section.settings.offer_heading == blank %} offer-banner--no-offer{% endif %}" style="--banner-bg: {{ section.settings.background }};">
+      {%- if section.settings.offer_heading != blank -%}
+        <div class="offer-banner__offer">
+          {%- if section.settings.offer_eyebrow != blank -%}<p class="eyebrow">{{ section.settings.offer_eyebrow | escape }}</p>{%- endif -%}
+          <p class="offer-banner__big">{{ section.settings.offer_heading | escape }}</p>
+          {%- if section.settings.offer_text != blank -%}<p>{{ section.settings.offer_text | escape }}</p>{%- endif -%}
+          {%- if section.settings.offer_button_label != blank -%}
+            <a class="button" href="{{ section.settings.offer_button_link | default: routes.all_products_collection_url }}">{{ section.settings.offer_button_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="offer-banner__media">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 700 | image_tag: widths: '300, 500, 700', sizes: '(min-width: 990px) 25vw, 60vw', loading: 'lazy', alt: '' }}
+        {%- else -%}
+          <span class="offer-banner__icon">{% render 'icon', name: 'gift' %}</span>
+        {%- endif -%}
+      </div>
+      <div class="offer-banner__newsletter">
+        <h2 class="h3">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}<p class="subtext">{{ section.settings.text | escape }}</p>{%- endif -%}
+        {%- form 'customer', class: 'newsletter-form newsletter-form--pill' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label class="visually-hidden" for="OfferEmail-{{ section.id }}">{{ 'general.newsletter.email' | t }}</label>
+          <input class="input" id="OfferEmail-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'general.newsletter.email' | t }}">
+          <button class="button" type="submit">{{ 'general.newsletter.subscribe' | t }}</button>
+          {%- if form.posted_successfully? -%}<p class="form-success">{{ 'general.newsletter.success' | t }}</p>{%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Offer and newsletter",
+  "settings": [
+    { "type": "color", "id": "background", "label": "Background", "default": "#F5E4EC" },
+    { "type": "header", "content": "Offer" },
+    { "type": "paragraph", "content": "Leave the offer heading empty to hide the offer. Only show a discount that is set up in Shopify." },
+    { "type": "text", "id": "offer_eyebrow", "label": "Eyebrow", "default": "Special Offer" },
+    { "type": "text", "id": "offer_heading", "label": "Offer heading", "info": "Example: Get 10% Off" },
+    { "type": "text", "id": "offer_text", "label": "Offer text", "info": "Example: on your first order" },
+    { "type": "text", "id": "offer_button_label", "label": "Button label", "default": "Claim Offer" },
+    { "type": "url", "id": "offer_button_link", "label": "Button link" },
+    { "type": "image_picker", "id": "image", "label": "Center image" },
+    { "type": "header", "content": "Newsletter" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Join Our Beauty Journey" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Get exclusive offers, beauty tips and more." }
+  ],
+  "presets": [{ "name": "Offer and newsletter" }]
+}
+{% endschema %}

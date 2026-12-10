@@ -1,4 +1,4 @@
-<div class="header-wrapper">
+<div class="header-wrapper{% if section.settings.overlay and template.name == 'index' %} header-wrapper--overlay{% endif %}" data-header>
   <header class="page-width header">
     <button class="icon-button header__menu-toggle" type="button" data-toggle="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false">
       {% render 'icon', name: 'menu' %}
@@ -15,32 +15,49 @@
           style: logo_style
         }}
       {%- else -%}
-        {{ shop.name }}
+        <span class="header__logo-text">{{ shop.name }}</span>
       {%- endif -%}
     </a>
 
     <nav class="header__nav" aria-label="{{ 'accessibility.menu' | t }}">
       <ul>
         {%- for link in section.settings.menu.links -%}
-          <li>
-            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          <li{% if link.links != blank %} class="has-dropdown"{% endif %}>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+              {{- link.title | escape -}}
+              {%- if link.links != blank %} {% render 'icon', name: 'chevron-down' %}{% endif -%}
+            </a>
+            {%- if link.links != blank -%}
+              <ul class="header__dropdown">
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            {%- endif -%}
           </li>
         {%- endfor -%}
       </ul>
     </nav>
 
     <div class="header__icons">
-      <button class="icon-button" type="button" data-toggle="HeaderSearch" aria-controls="HeaderSearch" aria-expanded="false">
+      <button class="icon-button icon-button--round" type="button" data-toggle="HeaderSearch" aria-controls="HeaderSearch" aria-expanded="false">
         {% render 'icon', name: 'search' %}
         <span class="visually-hidden">{{ 'accessibility.search' | t }}</span>
       </button>
       {%- if shop.customer_accounts_enabled -%}
-        <a class="icon-button" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">
+        <a class="icon-button icon-button--round header__account" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">
           {% render 'icon', name: 'account' %}
           <span class="visually-hidden">{{ 'accessibility.account' | t }}</span>
         </a>
       {%- endif -%}
-      <a class="icon-button" href="{{ routes.cart_url }}">
+      {%- if settings.wishlist_page != blank -%}
+        <a class="icon-button icon-button--round header__wishlist" href="{{ settings.wishlist_page.url }}">
+          {% render 'icon', name: 'heart' %}
+          <span class="visually-hidden">{{ 'lavender.wishlist' | t }}</span>
+          <span class="cart-count" data-wishlist-count hidden aria-hidden="true">0</span>
+        </a>
+      {%- endif -%}
+      <a class="icon-button icon-button--round" href="{{ routes.cart_url }}" data-cart-drawer-open>
         {% render 'icon', name: 'cart' %}
         <span class="visually-hidden">{{ 'accessibility.cart' | t }}</span>
         <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %} aria-hidden="true">{{ cart.item_count }}</span>
@@ -49,9 +66,12 @@
   </header>
 
   <div class="search-bar" id="HeaderSearch">
-    <form class="page-width" action="{{ routes.search_url }}" method="get" role="search">
+    <form class="page-width" action="{{ routes.search_url }}" method="get" role="search" data-predictive-search>
       <label class="visually-hidden" for="HeaderSearchInput">{{ 'sections.search.placeholder' | t }}</label>
-      <input class="input" id="HeaderSearchInput" type="search" name="q" placeholder="{{ 'sections.search.placeholder' | t }}">
+      <div class="search-bar__field">
+        <input class="input" id="HeaderSearchInput" type="search" name="q" placeholder="{{ 'sections.search.placeholder' | t }}" autocomplete="off" aria-controls="PredictiveResults">
+        <div class="predictive-results" id="PredictiveResults" data-predictive-results hidden></div>
+      </div>
       <input type="hidden" name="type" value="product">
       <button class="button" type="submit">{{ 'accessibility.search' | t }}</button>
     </form>
@@ -79,6 +99,16 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if settings.wishlist_page != blank or shop.customer_accounts_enabled -%}
+      <div class="menu-drawer__extras">
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">{% render 'icon', name: 'account' %} {{ 'accessibility.account' | t }}</a>
+        {%- endif -%}
+        {%- if settings.wishlist_page != blank -%}
+          <a href="{{ settings.wishlist_page.url }}">{% render 'icon', name: 'heart' %} {{ 'lavender.wishlist' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
   </div>
 </div>
 
@@ -89,7 +119,8 @@
   "settings": [
     { "type": "image_picker", "id": "logo", "label": "Logo" },
     { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 140 },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "overlay", "label": "Sit over the home page hero", "default": true }
   ]
 }
 {% endschema %}

@@ -2,15 +2,23 @@
   "current": "Default",
   "presets": {
     "Default": {
-      "color_background": "#FFFFFF",
-      "color_surface": "#F8F3F0",
-      "color_text": "#1F1A1C",
-      "color_accent": "#B9787E",
-      "color_button": "#1F1A1C",
+      "color_background": "#FCF6F6",
+      "color_surface": "#F6ECEC",
+      "color_text": "#2C153D",
+      "color_accent": "#7B518B",
+      "color_button": "#744C82",
       "color_button_text": "#FFFFFF",
       "color_sale": "#A4404C",
+      "color_heading": "#1F0739",
+      "color_card": "#FBF3F2",
+      "color_media": "#F6E9E9",
+      "color_announcement": "#835A92",
+      "color_star": "#EE8623",
       "type_heading_font": "playfair_display_n4",
-      "type_body_font": "work_sans_n4"
+      "type_body_font": "figtree_n4",
+      "corner_radius": 14,
+      "page_width": 1400,
+      "card_image_ratio": "1/1"
     }
   }
 }

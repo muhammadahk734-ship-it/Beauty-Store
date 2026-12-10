@@ -1,0 +1,63 @@
+{%- comment -%} Shows only the reviews added as blocks. With no reviews the section is hidden. {%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section class="section reviews" data-slider-row>
+  <div class="page-width reviews__layout">
+    <div class="reviews__intro">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="subtext">{{ section.settings.text | escape }}</p>{%- endif -%}
+      <div class="row-arrows">
+        <button class="icon-button icon-button--round icon-button--outline" type="button" data-row-prev>{% render 'icon', name: 'arrow-left' %}<span class="visually-hidden">{{ 'lavender.previous' | t }}</span></button>
+        <button class="icon-button icon-button--round icon-button--outline" type="button" data-row-next>{% render 'icon', name: 'arrow-right' %}<span class="visually-hidden">{{ 'lavender.next' | t }}</span></button>
+      </div>
+    </div>
+    <ul class="slider-row reviews__list" data-row-track>
+      {%- for block in section.blocks -%}
+        <li class="review-card" {{ block.shopify_attributes }}>
+          {%- assign review_pct = block.settings.stars | times: 20 -%}
+          <div class="rating">{% render 'stars', percent: review_pct %}<span class="visually-hidden">{{ block.settings.stars }} / 5</span></div>
+          <blockquote class="review-card__quote">{{ block.settings.quote }}</blockquote>
+          <div class="review-card__author">
+            <span class="review-card__avatar" aria-hidden="true">{{ block.settings.name | slice: 0 | upcase }}</span>
+            <span>
+              <strong>{{ block.settings.name | escape }}</strong>
+              {%- if block.settings.verified -%}<span class="subtext">{{ section.settings.verified_label | escape }}</span>{%- endif -%}
+            </span>
+          </div>
+          {%- if block.settings.product != blank and block.settings.product.featured_media -%}
+            <div class="review-card__product">{{ block.settings.product.featured_media | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Customer reviews",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "paragraph", "content": "Add only genuine reviews from your customers. The section stays hidden until you add one." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Real Reviews" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What Our Customers Say" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Real people. Real results." },
+    { "type": "text", "id": "verified_label", "label": "Verified label", "default": "Verified Buyer" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "range", "id": "stars", "label": "Stars", "min": 1, "max": 5, "step": 1, "default": 5 },
+        { "type": "richtext", "id": "quote", "label": "Review" },
+        { "type": "text", "id": "name", "label": "Customer name" },
+        { "type": "checkbox", "id": "verified", "label": "Customer bought from the store", "default": false },
+        { "type": "product", "id": "product", "label": "Product reviewed" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Customer reviews" }]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+<section class="section">
+  <div class="page-width">
+    <div class="title-block center">
+      <h1 class="title-line">{{ page.title | escape }}</h1>
+      {%- if page.content != blank -%}<div class="rte subtext">{{ page.content }}</div>{%- endif -%}
+    </div>
+    <ul class="grid grid--4 product-grid" data-wishlist-grid></ul>
+    <p class="subtext center" data-wishlist-empty hidden>{{ 'lavender.wishlist_empty' | t }}</p>
+    <p class="center" data-wishlist-empty hidden><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wishlist",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,89 @@
+<div class="cart-drawer" id="CartDrawer" role="dialog" aria-modal="true" aria-label="{{ 'lavender.cart_title' | t }}" data-cart-drawer>
+  <div class="cart-drawer__overlay" data-cart-drawer-close></div>
+  <div class="cart-drawer__panel" data-cart-drawer-content>
+    <div class="cart-drawer__header">
+      <h2 class="h3">{{ 'lavender.cart_title' | t }} <span class="subtext">({{ cart.item_count }})</span></h2>
+      <button class="icon-button" type="button" data-cart-drawer-close>
+        {% render 'icon', name: 'close' %}
+        <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+      </button>
+    </div>
+
+    {%- assign threshold = settings.free_shipping_threshold | default: 0 | times: 100 -%}
+    {%- if threshold > 0 -%}
+      {%- liquid
+        assign remaining = threshold | minus: cart.total_price
+        assign progress = cart.total_price | times: 100 | divided_by: threshold
+        if progress > 100
+          assign progress = 100
+        endif
+      -%}
+      <div class="shipping-progress">
+        <p>
+          {%- if remaining > 0 -%}
+            {%- assign remaining_money = remaining | money -%}
+            {{ 'lavender.shipping_remaining' | t: amount: remaining_money }}
+          {%- else -%}
+            {{ 'lavender.shipping_unlocked' | t }}
+          {%- endif -%}
+        </p>
+        <div class="shipping-progress__bar"><span style="width: {{ progress }}%"></span></div>
+      </div>
+    {%- endif -%}
+
+    {%- if cart.item_count > 0 -%}
+      <ul class="cart-drawer__items">
+        {%- for item in cart.items -%}
+          <li class="cart-drawer__item">
+            <a class="cart-drawer__media" href="{{ item.url }}">
+              {%- if item.image -%}
+                {{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title }}
+              {%- endif -%}
+            </a>
+            <div class="cart-drawer__details">
+              <a class="cart-drawer__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {%- unless item.product.has_only_default_variant -%}
+                <div class="subtext">{{ item.variant.title | escape }}</div>
+              {%- endunless -%}
+              <div class="cart-drawer__price">{{ item.final_line_price | money }}</div>
+              <div class="quantity quantity--small">
+                <button type="button" data-cart-change="{{ item.key }}" data-quantity="{{ item.quantity | minus: 1 }}" aria-label="{{ 'accessibility.decrease' | t }}">&minus;</button>
+                <span>{{ item.quantity }}</span>
+                <button type="button" data-cart-change="{{ item.key }}" data-quantity="{{ item.quantity | plus: 1 }}" aria-label="{{ 'accessibility.increase' | t }}">+</button>
+              </div>
+            </div>
+            <button class="cart-drawer__remove" type="button" data-cart-change="{{ item.key }}" data-quantity="0">
+              {% render 'icon', name: 'close' %}
+              <span class="visually-hidden">{{ 'accessibility.remove' | t: title: item.title }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__subtotal">
+          <span>{{ 'lavender.subtotal' | t }}</span>
+          <strong>{{ cart.total_price | money }}</strong>
+        </div>
+        {%- if settings.assurance_text != blank -%}
+          <div class="assurance-note rte">{{ settings.assurance_text }}</div>
+        {%- endif -%}
+        <form action="{{ routes.cart_url }}" method="post">
+          <button class="button button--full" type="submit" name="checkout">{{ 'lavender.checkout' | t }}</button>
+        </form>
+        <a class="link-arrow cart-drawer__view" href="{{ routes.cart_url }}">{{ 'lavender.view_cart' | t }}</a>
+      </div>
+    {%- else -%}
+      <div class="cart-drawer__empty">
+        <p>{{ 'lavender.cart_empty' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": []
+}
+{% endschema %}
