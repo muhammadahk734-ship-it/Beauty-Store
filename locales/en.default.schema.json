@@ -1,0 +1,46 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "background": "Background",
+        "surface": "Soft background",
+        "text": "Text",
+        "accent": "Accent",
+        "button": "Button",
+        "button_text": "Button text",
+        "sale": "Sale price"
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "heading_font": "Heading font",
+        "heading_scale": "Heading size",
+        "body_font": "Body font",
+        "body_scale": "Body size"
+      }
+    },
+    "layout": {
+      "name": "Layout",
+      "settings": {
+        "page_width": "Page width",
+        "corner_radius": "Image and card corner radius",
+        "button_radius": "Button corner radius"
+      }
+    },
+    "products": {
+      "name": "Product cards",
+      "settings": {
+        "card_image_ratio": "Image shape",
+        "ratio_square": "Square",
+        "ratio_portrait": "Portrait",
+        "ratio_auto": "Natural",
+        "show_second_image": "Show second image on hover",
+        "show_vendor": "Show vendor"
+      }
+    },
+    "social": { "name": "Social media" },
+    "favicon": { "name": "Favicon", "settings": { "favicon": "Favicon image" } }
+  }
+}

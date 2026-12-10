@@ -1,0 +1,190 @@
+{
+  "general": {
+    "page": "Page {{ page }}",
+    "continue_shopping": "Continue shopping",
+    "view_all": "View all",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "social": {
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "facebook": "Facebook",
+      "pinterest": "Pinterest",
+      "youtube": "YouTube"
+    },
+    "password": {
+      "enter": "Enter using password",
+      "password": "Password",
+      "submit": "Enter",
+      "error": "Wrong password, please try again.",
+      "admin": "Are you the store owner?",
+      "admin_link": "Log in here"
+    },
+    "newsletter": {
+      "email": "Email address",
+      "subscribe": "Subscribe",
+      "success": "Thanks for subscribing!"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "menu": "Menu",
+    "close": "Close",
+    "search": "Search",
+    "account": "Account",
+    "cart": "Cart",
+    "cart_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    },
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove {{ title }}",
+    "home": "Home"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "unit_price": "Unit price",
+      "from": "From {{ price }}",
+      "quantity": "Quantity",
+      "tax_included": "Taxes included.",
+      "shipping_at_checkout": "Shipping calculated at checkout.",
+      "added": "Added to your cart"
+    }
+  },
+  "collections": {
+    "empty": "No products found",
+    "sort_by": "Sort by",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "subtotal": "Subtotal",
+      "checkout": "Check out",
+      "note": "Order note",
+      "update": "Update",
+      "taxes": "Taxes, discounts and shipping calculated at checkout."
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search products",
+      "results": {
+        "one": "{{ count }} result for “{{ terms }}”",
+        "other": "{{ count }} results for “{{ terms }}”"
+      },
+      "no_results": "No results found for “{{ terms }}”."
+    },
+    "not_found": {
+      "title": "Page not found",
+      "text": "The page you were looking for doesn't exist."
+    },
+    "blog": {
+      "read_more": "Read more",
+      "back": "Back to {{ title }}"
+    }
+  },
+  "customer": {
+    "login": {
+      "title": "Log in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "create": "Create account",
+      "recover_title": "Reset your password",
+      "recover_text": "We will send you an email to reset your password.",
+      "recover_submit": "Submit",
+      "recover_success": "We've sent you an email with a link to update your password.",
+      "cancel": "Cancel"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "submit": "Create"
+    },
+    "account": {
+      "title": "Account",
+      "orders": "Order history",
+      "no_orders": "You haven't placed any orders yet.",
+      "details": "Account details",
+      "addresses": "View addresses",
+      "log_out": "Log out",
+      "order": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total"
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "product": "Product",
+      "quantity": "Quantity",
+      "price": "Price",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "total": "Total",
+      "back": "Return to account"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "default": "Default",
+      "add": "Add a new address",
+      "edit": "Edit",
+      "delete": "Delete",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "country": "Country/region",
+      "province": "Province",
+      "zip": "Postal/ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "save": "Save address",
+      "cancel": "Cancel",
+      "delete_confirm": "Are you sure you wish to delete this address?"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Here's your {{ value }} gift card for {{ shop }}!",
+      "code": "Gift card code",
+      "expired": "Expired on {{ expiry }}",
+      "disabled": "Disabled",
+      "print": "Print this gift card",
+      "shop_link": "Visit online store"
+    }
+  }
+}

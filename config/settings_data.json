@@ -1,0 +1,16 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_background": "#FFFFFF",
+      "color_surface": "#F8F3F0",
+      "color_text": "#1F1A1C",
+      "color_accent": "#B9787E",
+      "color_button": "#1F1A1C",
+      "color_button_text": "#FFFFFF",
+      "color_sale": "#A4404C",
+      "type_heading_font": "playfair_display_n4",
+      "type_body_font": "work_sans_n4"
+    }
+  }
+}

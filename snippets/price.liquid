@@ -1,0 +1,42 @@
+{%- comment -%}
+  Renders a product or variant price.
+  Accepts: product (required), use_variant (boolean), class (string)
+{%- endcomment -%}
+{%- liquid
+  assign target = product.selected_or_first_available_variant
+  if use_variant
+    assign price = target.price
+    assign compare_at = target.compare_at_price
+  else
+    assign price = product.price_min
+    assign compare_at = product.compare_at_price_min
+  endif
+  assign on_sale = false
+  if compare_at > price
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--sale{% endif %} {{ class }}">
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>
+  {%- endif -%}
+  <span class="price__current">
+    {%- if use_variant != true and product.price_varies -%}
+      {%- assign price_money = price | money -%}
+      {{ 'products.product.from' | t: price: price_money }}
+    {%- else -%}
+      {{ price | money }}
+    {%- endif -%}
+  </span>
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_at | money }}</s>
+  {%- endif -%}
+  {%- if use_variant and target.unit_price_measurement -%}
+    <small class="subtext">
+      {{ target.unit_price | money }}/
+      {%- if target.unit_price_measurement.reference_value != 1 -%}{{ target.unit_price_measurement.reference_value }}{%- endif -%}
+      {{ target.unit_price_measurement.reference_unit }}
+    </small>
+  {%- endif -%}
+</div>

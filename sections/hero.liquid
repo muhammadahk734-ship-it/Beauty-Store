@@ -1,0 +1,99 @@
+{%- liquid
+  assign overlay = section.settings.overlay | divided_by: 100.0
+  assign hero_classes = 'hero hero--' | append: section.settings.layout
+  if section.settings.alignment == 'center' and section.settings.layout == 'full'
+    assign hero_classes = hero_classes | append: ' hero--center'
+  endif
+  if section.settings.text_color == 'light' and section.settings.layout == 'full'
+    assign hero_classes = hero_classes | append: ' hero--light'
+  endif
+-%}
+<section class="{{ hero_classes }}" style="--hero-height: {{ section.settings.height }}vh; --hero-overlay: {{ overlay }};">
+  <div class="hero__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2400 | image_tag:
+        widths: '750, 1100, 1500, 1800, 2400',
+        sizes: '100vw',
+        loading: 'eager',
+        fetchpriority: 'high'
+      }}
+    {%- else -%}
+      {{ 'lifestyle-2' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="hero__content{% if section.settings.layout == 'full' %} page-width{% endif %}">
+    <div class="hero__inner">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'heading' -%}
+            <h1 {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h1>
+          {%- when 'text' -%}
+            <div class="hero__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'buttons' -%}
+            <div class="hero__buttons" {{ block.shopify_attributes }}>
+              {%- if block.settings.label_1 != blank -%}
+                <a class="button" href="{{ block.settings.link_1 | default: routes.all_products_collection_url }}">{{ block.settings.label_1 | escape }}</a>
+              {%- endif -%}
+              {%- if block.settings.label_2 != blank -%}
+                <a class="button button--secondary" href="{{ block.settings.link_2 | default: routes.collections_url }}">{{ block.settings.label_2 | escape }}</a>
+              {%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select", "id": "layout", "label": "Layout",
+      "options": [
+        { "value": "full", "label": "Full-width image" },
+        { "value": "split", "label": "Text beside image" }
+      ],
+      "default": "split"
+    },
+    { "type": "range", "id": "height", "label": "Height", "min": 40, "max": 100, "step": 5, "unit": "vh", "default": 80 },
+    {
+      "type": "select", "id": "alignment", "label": "Text alignment (full-width only)",
+      "options": [ { "value": "left", "label": "Left" }, { "value": "center", "label": "Center" } ],
+      "default": "left"
+    },
+    {
+      "type": "select", "id": "text_color", "label": "Text color (full-width only)",
+      "options": [ { "value": "dark", "label": "Dark" }, { "value": "light", "label": "Light" } ],
+      "default": "dark"
+    },
+    { "type": "range", "id": "overlay", "label": "Image overlay (full-width only)", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 }
+  ],
+  "blocks": [
+    {
+      "type": "heading", "name": "Heading", "limit": 1,
+      "settings": [ { "type": "text", "id": "heading", "label": "Heading", "default": "Skin that feels clear, calm and cared for" } ]
+    },
+    {
+      "type": "text", "name": "Text", "limit": 1,
+      "settings": [ { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Gentle, effective skincare and beauty tools for your everyday routine.</p>" } ]
+    },
+    {
+      "type": "buttons", "name": "Buttons", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "label_1", "label": "First button label", "default": "Shop now" },
+        { "type": "url", "id": "link_1", "label": "First button link" },
+        { "type": "text", "id": "label_2", "label": "Second button label", "default": "Explore collections" },
+        { "type": "url", "id": "link_2", "label": "Second button link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [ { "type": "heading" }, { "type": "text" }, { "type": "buttons" } ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+<section class="section section--tight{% if section.settings.surface %} section--surface{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="center">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <div class="features" style="--features-cols: {{ section.blocks.size | at_least: 1 }};">
+      {%- for block in section.blocks -%}
+        <div class="feature" {{ block.shopify_attributes }}>
+          {%- if block.settings.icon != 'none' -%}
+            <div style="width: 32px; margin: 0 auto .75rem; color: var(--color-accent);">{% render 'icon', name: block.settings.icon %}</div>
+          {%- endif -%}
+          <div class="feature__title">{{ block.settings.title | escape }}</div>
+          <div class="feature__text">{{ block.settings.text | escape }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Features",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "checkbox", "id": "surface", "label": "Use soft background", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "none", "label": "None" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "sparkle", "label": "Sparkle" }
+          ],
+          "default": "leaf"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Clean ingredients" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Thoughtfully formulated, kind to skin." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Features",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "leaf", "title": "Clean ingredients", "text": "Thoughtfully formulated, kind to skin." } },
+        { "type": "feature", "settings": { "icon": "heart", "title": "Cruelty free", "text": "Never tested on animals." } },
+        { "type": "feature", "settings": { "icon": "truck", "title": "Fast shipping", "text": "Tracked delivery to your door." } },
+        { "type": "feature", "settings": { "icon": "shield", "title": "Secure checkout", "text": "Safe, encrypted payments." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

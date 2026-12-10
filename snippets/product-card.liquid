@@ -1,0 +1,54 @@
+{%- comment -%}
+  Product card. Accepts: product (product object, may be blank for placeholder), index (number)
+{%- endcomment -%}
+<div class="card" style="--card-ratio: {{ settings.card_image_ratio }};">
+  <div class="card__media">
+    {%- if product != blank and product.featured_media -%}
+      {%- liquid
+        assign loading = 'lazy'
+        if index and index < 4
+          assign loading = 'eager'
+        endif
+      -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag:
+        widths: '300, 450, 600, 750, 900',
+        sizes: '(min-width: 990px) 25vw, 50vw',
+        loading: loading,
+        alt: product.featured_media.alt | default: product.title
+      }}
+      {%- if settings.card_show_second_image and product.media[1] -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag:
+          widths: '300, 450, 600, 750, 900',
+          sizes: '(min-width: 990px) 25vw, 50vw',
+          loading: 'lazy',
+          class: 'card__image--second',
+          alt: ''
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+    {%- if product != blank -%}
+      {%- if product.available == false -%}
+        <span class="card__badge">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif product.compare_at_price_min > product.price_min -%}
+        <span class="card__badge card__badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="card__info">
+    {%- if settings.card_show_vendor and product.vendor != blank -%}
+      <div class="card__vendor">{{ product.vendor }}</div>
+    {%- endif -%}
+    <h3 class="card__title">
+      {%- if product != blank -%}
+        <a href="{{ product.url }}">{{ product.title | escape }}</a>
+      {%- else -%}
+        {{ 'products.product.unavailable' | t }}
+      {%- endif -%}
+    </h3>
+    {%- if product != blank -%}
+      {% render 'price', product: product %}
+    {%- endif -%}
+  </div>
+</div>

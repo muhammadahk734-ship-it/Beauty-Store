@@ -1,0 +1,37 @@
+<section class="section{% if section.settings.surface %} section--surface{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header"><h2>{{ section.settings.heading | escape }}</h2></div>
+    {%- endif -%}
+    <div class="quotes">
+      {%- for block in section.blocks -%}
+        <figure class="quote" {{ block.shopify_attributes }}>
+          <blockquote class="quote__text">{{ block.settings.quote }}</blockquote>
+          <figcaption class="quote__author">{{ block.settings.author | escape }}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Loved by our customers" },
+    { "type": "checkbox", "id": "surface", "label": "Use soft background", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "quote",
+      "name": "Quote",
+      "settings": [
+        { "type": "richtext", "id": "quote", "label": "Quote", "default": "<p>My skin has never felt this calm. It's now a permanent part of my routine.</p>" },
+        { "type": "text", "id": "author", "label": "Author", "default": "Verified customer" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Testimonials", "blocks": [ { "type": "quote" }, { "type": "quote" }, { "type": "quote" } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,95 @@
+<div class="header-wrapper">
+  <header class="page-width header">
+    <button class="icon-button header__menu-toggle" type="button" data-toggle="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false">
+      {% render 'icon', name: 'menu' %}
+      <span class="visually-hidden">{{ 'accessibility.menu' | t }}</span>
+    </button>
+
+    <a href="{{ routes.root_url }}" class="header__logo">
+      {%- if section.settings.logo != blank -%}
+        {%- assign logo_style = 'width: ' | append: section.settings.logo_width | append: 'px' -%}
+        {{ section.settings.logo | image_url: width: 600 | image_tag:
+          alt: shop.name,
+          widths: '200, 300, 400, 600',
+          sizes: '300px',
+          style: logo_style
+        }}
+      {%- else -%}
+        {{ shop.name }}
+      {%- endif -%}
+    </a>
+
+    <nav class="header__nav" aria-label="{{ 'accessibility.menu' | t }}">
+      <ul>
+        {%- for link in section.settings.menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="header__icons">
+      <button class="icon-button" type="button" data-toggle="HeaderSearch" aria-controls="HeaderSearch" aria-expanded="false">
+        {% render 'icon', name: 'search' %}
+        <span class="visually-hidden">{{ 'accessibility.search' | t }}</span>
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-button" href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}">
+          {% render 'icon', name: 'account' %}
+          <span class="visually-hidden">{{ 'accessibility.account' | t }}</span>
+        </a>
+      {%- endif -%}
+      <a class="icon-button" href="{{ routes.cart_url }}">
+        {% render 'icon', name: 'cart' %}
+        <span class="visually-hidden">{{ 'accessibility.cart' | t }}</span>
+        <span class="cart-count" data-cart-count {% if cart.item_count == 0 %}hidden{% endif %} aria-hidden="true">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </header>
+
+  <div class="search-bar" id="HeaderSearch">
+    <form class="page-width" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="HeaderSearchInput">{{ 'sections.search.placeholder' | t }}</label>
+      <input class="input" id="HeaderSearchInput" type="search" name="q" placeholder="{{ 'sections.search.placeholder' | t }}">
+      <input type="hidden" name="type" value="product">
+      <button class="button" type="submit">{{ 'accessibility.search' | t }}</button>
+    </form>
+  </div>
+</div>
+
+<div class="menu-drawer" id="MenuDrawer" role="dialog" aria-modal="true" aria-label="{{ 'accessibility.menu' | t }}">
+  <div class="menu-drawer__overlay" data-toggle="MenuDrawer"></div>
+  <div class="menu-drawer__panel">
+    <button class="icon-button" type="button" data-toggle="MenuDrawer">
+      {% render 'icon', name: 'close' %}
+      <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+    </button>
+    <ul>
+      {%- for link in section.settings.menu.links -%}
+        <li>
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- if link.links != blank -%}
+            <ul>
+              {%- for child in link.links -%}
+                <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 140 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

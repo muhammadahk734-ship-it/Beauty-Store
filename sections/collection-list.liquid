@@ -1,0 +1,61 @@
+<section class="section{% if section.settings.surface %} section--surface{% endif %}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section-header"><h2>{{ section.settings.heading | escape }}</h2></div>
+    {%- endif -%}
+    <ul class="grid grid--{{ section.settings.columns }}">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings.collection -%}
+        <li {{ block.shopify_attributes }}>
+          <a class="collection-tile" href="{% if c != blank %}{{ c.url }}{% else %}{{ routes.collections_url }}{% endif %}">
+            <div class="collection-tile__media">
+              {%- liquid
+                assign tile_image = block.settings.image
+                if tile_image == blank and c != blank
+                  assign tile_image = c.featured_image
+                endif
+              -%}
+              {%- if tile_image != blank -%}
+                {{ tile_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy' }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag }}
+              {%- endif -%}
+            </div>
+            <div class="collection-tile__title">
+              {%- if block.settings.title != blank -%}{{ block.settings.title | escape }}{%- elsif c != blank -%}{{ c.title | escape }}{%- endif -%}
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection list",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
+    { "type": "range", "id": "columns", "label": "Columns on desktop", "min": 3, "max": 5, "step": 1, "default": 4 },
+    { "type": "checkbox", "id": "surface", "label": "Use soft background", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Custom image" },
+        { "type": "text", "id": "title", "label": "Custom title" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection list",
+      "blocks": [ { "type": "collection" }, { "type": "collection" }, { "type": "collection" }, { "type": "collection" } ]
+    }
+  ]
+}
+{% endschema %}
