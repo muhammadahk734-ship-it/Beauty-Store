@@ -2,8 +2,24 @@
   "type": "header",
   "name": "Header group",
   "sections": {
-    "announcement": { "type": "announcement-bar", "settings": { "text": "Free shipping on orders over $50", "link": "" } },
-    "header": { "type": "header", "settings": { "menu": "main-menu", "logo_width": 140 } }
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Welcome to Hanicosell — gentle, effective skincare",
+        "link": ""
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "logo_width": 170,
+        "logo": "shopify://shop_images/hanicosell-shopify-header-logo.png"
+      }
+    }
   },
-  "order": ["announcement", "header"]
+  "order": [
+    "announcement",
+    "header"
+  ]
 }

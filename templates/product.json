@@ -6,11 +6,9 @@
         "title": { "type": "title", "settings": { "show_vendor": false } },
         "price": { "type": "price" },
         "buy_buttons": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": true } },
-        "description": { "type": "description" },
-        "how_to_use": { "type": "collapsible", "settings": { "heading": "How to use", "content": "<p>Apply to clean skin morning and evening, then follow with moisturizer and sunscreen.</p>" } },
-        "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "content": "<p>Orders ship within 1–3 business days. Unopened items can be returned within 30 days.</p>" } }
+        "description": { "type": "description" }
       },
-      "block_order": ["title", "price", "buy_buttons", "description", "how_to_use", "shipping"]
+      "block_order": ["title", "price", "buy_buttons", "description"]
     },
     "related": {
       "type": "featured-collection",

@@ -3,60 +3,178 @@
     "hero": {
       "type": "hero",
       "blocks": {
-        "heading": { "type": "heading", "settings": { "heading": "Skin that feels clear, calm and cared for" } },
-        "text": { "type": "text", "settings": { "text": "<p>Serums, sunscreen and beauty tools chosen for real results — gentle enough for every day.</p>" } },
-        "buttons": { "type": "buttons", "settings": { "label_1": "Shop bestsellers", "link_1": "shopify://collections/skin-care", "label_2": "Explore serums", "link_2": "shopify://collections/serums" } }
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Skin that feels clear, calm and cared for"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Serums, sunscreen and beauty tools chosen for real results — gentle enough for every day.</p>"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "label_1": "Shop bestsellers",
+            "link_1": "shopify://collections/all",
+            "label_2": "Explore serums",
+            "link_2": "shopify://collections/serums"
+          }
+        }
       },
-      "block_order": ["heading", "text", "buttons"],
-      "settings": { "layout": "split", "height": 80 }
+      "block_order": [
+        "heading",
+        "text",
+        "buttons"
+      ],
+      "settings": {
+        "layout": "split",
+        "height": 80,
+        "image": "shopify://shop_images/tFGSVSbZX_pjbVQf7km0tDYBdUYEd3VO.jpg"
+      }
     },
     "features": {
       "type": "features",
       "blocks": {
-        "f1": { "type": "feature", "settings": { "icon": "leaf", "title": "Clean ingredients", "text": "Thoughtfully formulated, kind to skin." } },
-        "f2": { "type": "feature", "settings": { "icon": "heart", "title": "Cruelty free", "text": "Never tested on animals." } },
-        "f3": { "type": "feature", "settings": { "icon": "truck", "title": "Fast shipping", "text": "Tracked delivery to your door." } },
-        "f4": { "type": "feature", "settings": { "icon": "shield", "title": "Secure checkout", "text": "Safe, encrypted payments." } }
+        "f1": {
+          "type": "feature",
+          "settings": {
+            "icon": "leaf",
+            "title": "Curated skincare",
+            "text": "Serums, sunscreen and everyday essentials."
+          }
+        },
+        "f2": {
+          "type": "feature",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Beauty tools",
+            "text": "Devices that upgrade your routine."
+          }
+        },
+        "f3": {
+          "type": "feature",
+          "settings": {
+            "icon": "heart",
+            "title": "Here to help",
+            "text": "Questions? Our team is happy to help."
+          }
+        },
+        "f4": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Secure checkout",
+            "text": "Encrypted, trusted payments."
+          }
+        }
       },
-      "block_order": ["f1", "f2", "f3", "f4"],
-      "settings": { "surface": true }
+      "block_order": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "settings": {
+        "surface": true
+      }
     },
     "bestsellers": {
       "type": "featured-collection",
-      "settings": { "heading": "Bestsellers", "collection": "skin-care", "limit": 4, "columns": 4 }
+      "settings": {
+        "heading": "Bestsellers",
+        "limit": 4,
+        "columns": 3,
+        "show_view_all": true
+      }
     },
     "categories": {
       "type": "collection-list",
       "blocks": {
-        "c1": { "type": "collection", "settings": { "collection": "serums" } },
-        "c2": { "type": "collection", "settings": { "collection": "moisturizers" } },
-        "c3": { "type": "collection", "settings": { "collection": "sunscreen" } },
-        "c4": { "type": "collection", "settings": { "collection": "e-beauty", "title": "Beauty tools" } }
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "collection": "serums",
+            "image": "shopify://shop_images/6-4otb1k4fwGjOsUI3mvO-_Hj6G-u7zk.jpg"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "collection": "skin-care",
+            "image": "shopify://shop_images/49ccde56-8149-4853-b192-2008c4d7cac5.jpg"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "collection": "e-beauty",
+            "title": "Beauty tools",
+            "image": "shopify://shop_images/1618824117534.jpg"
+          }
+        }
       },
-      "block_order": ["c1", "c2", "c3", "c4"],
-      "settings": { "heading": "Shop by category", "columns": 4, "surface": true }
+      "block_order": [
+        "c1",
+        "c2",
+        "c3"
+      ],
+      "settings": {
+        "heading": "Shop by category",
+        "columns": 3,
+        "surface": true
+      }
     },
     "story": {
       "type": "image-with-text",
       "blocks": {
-        "heading": { "type": "heading", "settings": { "heading": "Made to be gentle" } },
-        "text": { "type": "text", "settings": { "text": "<p>Every product at Hanicosell is chosen for comfort and results — no harsh fillers, just ingredients your skin understands.</p>" } },
-        "button": { "type": "button", "settings": { "label": "Shop all", "link": "shopify://collections/all" } }
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Made to be gentle"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Every product at Hanicosell is chosen with care, for comfort and real results.</p>"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop all",
+            "link": "shopify://collections/all"
+          }
+        }
       },
-      "block_order": ["heading", "text", "button"],
-      "settings": { "image_position": "left" }
+      "block_order": [
+        "heading",
+        "text",
+        "button"
+      ],
+      "settings": {
+        "image_position": "left",
+        "image": "shopify://shop_images/sgPK93c92BlTiPjKFAKRssXawZVi0NBx.jpg"
+      }
     },
-    "testimonials": {
-      "type": "testimonials",
-      "blocks": {
-        "q1": { "type": "quote", "settings": { "quote": "<p>My skin has never felt this calm. It's now a permanent part of my routine.</p>", "author": "Verified customer" } },
-        "q2": { "type": "quote", "settings": { "quote": "<p>The serum absorbs instantly and my skin looks brighter after just a couple of weeks.</p>", "author": "Verified customer" } },
-        "q3": { "type": "quote", "settings": { "quote": "<p>Fast delivery, lovely packaging and products that actually work.</p>", "author": "Verified customer" } }
-      },
-      "block_order": ["q1", "q2", "q3"],
-      "settings": { "heading": "Loved by our customers", "surface": true }
-    },
-    "newsletter": { "type": "newsletter", "settings": {} }
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Hanicosell list",
+        "text": "<p>Sign up for skincare tips and new arrivals.</p>"
+      }
+    }
   },
-  "order": ["hero", "features", "bestsellers", "categories", "story", "testimonials", "newsletter"]
+  "order": [
+    "hero",
+    "features",
+    "bestsellers",
+    "categories",
+    "story",
+    "newsletter"
+  ]
 }

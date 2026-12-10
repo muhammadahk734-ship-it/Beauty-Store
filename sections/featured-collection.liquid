@@ -1,4 +1,9 @@
-{%- assign collection = section.settings.collection -%}
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank
+    assign collection = collections.all
+  endif
+-%}
 <section class="section{% if section.settings.surface %} section--surface{% endif %}">
   <div class="page-width">
     <div class="section-header">
@@ -6,7 +11,7 @@
         {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading | escape }}</h2>{%- endif -%}
         {%- if section.settings.text != blank -%}<div class="subtext rte">{{ section.settings.text }}</div>{%- endif -%}
       </div>
-      {%- if section.settings.show_view_all and collection != blank -%}
+      {%- if section.settings.show_view_all and collection.url != blank -%}
         <a class="link-arrow" href="{{ collection.url }}">{{ 'general.view_all' | t }}</a>
       {%- endif -%}
     </div>

@@ -7,7 +7,7 @@
       "blocks": {
         "menu_shop": { "type": "menu", "settings": { "heading": "Shop", "menu": "main-menu" } },
         "menu_help": { "type": "menu", "settings": { "heading": "Help", "menu": "footer" } },
-        "newsletter": { "type": "newsletter", "settings": { "heading": "Join the list", "text": "<p>New launches, skin tips and early access to offers.</p>" } }
+        "newsletter": { "type": "newsletter", "settings": { "heading": "Join the list", "text": "<p>New launches and skin tips.</p>" } }
       },
       "block_order": ["menu_shop", "menu_help", "newsletter"],
       "settings": { "show_payment_icons": true }
