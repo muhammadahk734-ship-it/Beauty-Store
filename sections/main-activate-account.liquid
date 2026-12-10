@@ -1,0 +1,17 @@
+<div class="page-width section">
+  <div class="customer">
+    <h1 class="center">{{ 'customer.activate_account.title' | t }}</h1>
+    <p class="subtext center">{{ 'customer.activate_account.subtext' | t }}</p>
+    {%- form 'activate_customer_password' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="ActivatePassword">{{ 'customer.reset_password.password' | t }}</label><input class="input" type="password" id="ActivatePassword" name="customer[password]" autocomplete="new-password" required></div>
+      <div class="field"><label for="ActivatePasswordConfirm">{{ 'customer.reset_password.password_confirm' | t }}</label><input class="input" type="password" id="ActivatePasswordConfirm" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+      <button class="button button--full" type="submit">{{ 'customer.activate_account.submit' | t }}</button>
+      <button class="button button--secondary button--full" style="margin-top: .75rem" type="submit" name="decline">{{ 'customer.activate_account.cancel' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Activate account" }
+{% endschema %}

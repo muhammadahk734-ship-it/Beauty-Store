@@ -1,0 +1,36 @@
+{%- paginate search.results by 24 -%}
+  <div class="page-width section">
+    <h1 class="center">{{ 'sections.search.title' | t }}</h1>
+    <form class="newsletter-form" action="{{ routes.search_url }}" method="get" role="search" style="margin-bottom: 2.5rem">
+      <label class="visually-hidden" for="SearchPageInput">{{ 'sections.search.placeholder' | t }}</label>
+      <input class="input" id="SearchPageInput" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'sections.search.placeholder' | t }}">
+      <button class="button" type="submit">{{ 'accessibility.search' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <p class="center subtext">{{ 'sections.search.results' | t: count: search.results_count, terms: search.terms }}</p>
+        <ul class="grid grid--4" style="margin-top: 2rem">
+          {%- for item in search.results -%}
+            <li>
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item, index: forloop.index0 %}
+              {%- else -%}
+                <a class="card" href="{{ item.url }}" style="text-decoration: none">
+                  <h3 class="card__title">{{ item.title | escape }}</h3>
+                  <p class="subtext">{{ item.content | strip_html | truncatewords: 20 }}</p>
+                </a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+        {% render 'pagination', paginate: paginate %}
+      {%- else -%}
+        <p class="center subtext">{{ 'sections.search.no_results' | t: terms: search.terms }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{ "name": "Search results" }
+{% endschema %}

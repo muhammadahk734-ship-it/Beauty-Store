@@ -1,0 +1,52 @@
+<div class="page-width section">
+  <div class="customer">
+    <div id="Recover" hidden>
+      <h1 class="center">{{ 'customer.login.recover_title' | t }}</h1>
+      <p class="subtext center">{{ 'customer.login.recover_text' | t }}</p>
+      {%- form 'recover_customer_password' -%}
+        {%- if form.posted_successfully? -%}<p class="form-message">{{ 'customer.login.recover_success' | t }}</p>{%- endif -%}
+        {{ form.errors | default_errors }}
+        <div class="field">
+          <label for="RecoverEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="input" type="email" id="RecoverEmail" name="email" autocomplete="email" required>
+        </div>
+        <button class="button button--full" type="submit">{{ 'customer.login.recover_submit' | t }}</button>
+        <p class="center" style="margin-top: 1rem"><a href="#login" data-show="Login">{{ 'customer.login.cancel' | t }}</a></p>
+      {%- endform -%}
+    </div>
+
+    <div id="Login">
+      <h1 class="center">{{ 'customer.login.title' | t }}</h1>
+      {%- form 'customer_login' -%}
+        {{ form.errors | default_errors }}
+        <div class="field">
+          <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+          <input class="input" type="email" id="CustomerEmail" name="customer[email]" autocomplete="email" required>
+        </div>
+        {%- if form.password_needed -%}
+          <div class="field">
+            <label for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+            <input class="input" type="password" id="CustomerPassword" name="customer[password]" autocomplete="current-password" required>
+          </div>
+          <p><a href="#recover" data-show="Recover">{{ 'customer.login.forgot' | t }}</a></p>
+        {%- endif -%}
+        <button class="button button--full" type="submit">{{ 'customer.login.submit' | t }}</button>
+        <p class="center" style="margin-top: 1rem"><a href="{{ routes.account_register_url }}">{{ 'customer.login.create' | t }}</a></p>
+      {%- endform -%}
+    </div>
+  </div>
+</div>
+<script>
+  (() => {
+    const show = (id) => {
+      document.getElementById('Recover').hidden = id !== 'Recover';
+      document.getElementById('Login').hidden = id !== 'Login';
+    };
+    if (window.location.hash === '#recover') show('Recover');
+    document.querySelectorAll('[data-show]').forEach((a) => a.addEventListener('click', () => show(a.dataset.show)));
+  })();
+</script>
+
+{% schema %}
+{ "name": "Login" }
+{% endschema %}

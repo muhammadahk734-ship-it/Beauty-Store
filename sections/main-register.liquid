@@ -1,0 +1,17 @@
+<div class="page-width section">
+  <div class="customer">
+    <h1 class="center">{{ 'customer.register.title' | t }}</h1>
+    {%- form 'create_customer' -%}
+      {{ form.errors | default_errors }}
+      <div class="field"><label for="RegFirst">{{ 'customer.register.first_name' | t }}</label><input class="input" id="RegFirst" name="customer[first_name]" autocomplete="given-name"></div>
+      <div class="field"><label for="RegLast">{{ 'customer.register.last_name' | t }}</label><input class="input" id="RegLast" name="customer[last_name]" autocomplete="family-name"></div>
+      <div class="field"><label for="RegEmail">{{ 'customer.login.email' | t }}</label><input class="input" type="email" id="RegEmail" name="customer[email]" autocomplete="email" required></div>
+      <div class="field"><label for="RegPassword">{{ 'customer.login.password' | t }}</label><input class="input" type="password" id="RegPassword" name="customer[password]" autocomplete="new-password" required></div>
+      <button class="button button--full" type="submit">{{ 'customer.register.submit' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{ "name": "Register" }
+{% endschema %}

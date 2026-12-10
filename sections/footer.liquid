@@ -24,7 +24,7 @@
             {%- if settings[key] != blank -%}
               <a href="{{ settings[key] }}" target="_blank" rel="noopener">
                 {% render 'icon', name: s %}
-                <span class="visually-hidden">{{ 'general.social.' | append: s | t }}</span>
+                <span class="visually-hidden">{{ s | capitalize }}</span>
               </a>
             {%- endif -%}
           {%- endfor -%}

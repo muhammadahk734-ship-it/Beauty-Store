@@ -1,0 +1,27 @@
+<div class="page-width section">
+  <h1 class="center">{{ section.settings.title | escape }}</h1>
+  <ul class="grid grid--4" style="margin-top: 2rem">
+    {%- for collection in collections -%}
+      {%- if collection.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+      <li>
+        <a class="collection-tile" href="{{ collection.url }}">
+          <div class="collection-tile__media">
+            {%- if collection.featured_image -%}
+              {{ collection.featured_image | image_url: width: 800 | image_tag: widths: '300, 500, 800', sizes: '(min-width: 990px) 25vw, 50vw', loading: 'lazy' }}
+            {%- else -%}
+              {{ 'collection-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          <div class="collection-tile__title">{{ collection.title | escape }}</div>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "settings": [ { "type": "text", "id": "title", "label": "Heading", "default": "All collections" } ]
+}
+{% endschema %}

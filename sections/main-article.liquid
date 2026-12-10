@@ -1,0 +1,15 @@
+<article class="page-width page-width--narrow section">
+  <p class="article-card__date">{{ article.published_at | time_tag: format: 'date' }}</p>
+  <h1>{{ article.title | escape }}</h1>
+  {%- if article.image -%}
+    <div class="article-card__media" style="margin: 2rem 0">
+      {{ article.image | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 760px) 760px, 100vw' }}
+    </div>
+  {%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+  <p style="margin-top: 3rem"><a class="link-arrow" href="{{ blog.url }}">{{ 'sections.blog.back' | t: title: blog.title }}</a></p>
+</article>
+
+{% schema %}
+{ "name": "Blog post" }
+{% endschema %}

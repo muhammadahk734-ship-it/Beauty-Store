@@ -1,0 +1,29 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    {%- assign gift_value = gift_card.initial_value | money -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: gift_value, shop: shop.name }}</title>
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root { --color-bg:#fff; --color-surface:#f8f3f0; --color-text:#1f1a1c; --color-muted:#77706f; --color-border:#e5dfdd; --color-button:#1f1a1c; --color-button-text:#fff; --radius:8px; --radius-button:40px; --font-heading:serif; --font-body:sans-serif; --font-heading-scale:1; --font-body-scale:1; }
+    </style>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="password-page">
+      <div style="max-width: 28rem">
+        <h1 class="h2">{{ 'gift_cards.issued.title' | t: value: gift_value, shop: shop.name }}</h1>
+        {%- if gift_card.expired -%}<p class="subtext">{{ 'gift_cards.issued.expired' | t: expiry: gift_card.expires_on }}</p>{%- endif -%}
+        {%- unless gift_card.enabled -%}<p class="subtext">{{ 'gift_cards.issued.disabled' | t }}</p>{%- endunless -%}
+        <p class="subtext">{{ 'gift_cards.issued.code' | t }}</p>
+        <p class="h3">{{ gift_card.code | format_code }}</p>
+        {%- if gift_card.pass_url -%}<p><a href="{{ gift_card.pass_url }}">Apple Wallet</a></p>{%- endif -%}
+        <p><a class="button" href="{{ shop.url }}">{{ 'gift_cards.issued.shop_link' | t }}</a></p>
+        <p><button class="button button--secondary" type="button" onclick="window.print();">{{ 'gift_cards.issued.print' | t }}</button></p>
+      </div>
+    </main>
+  </body>
+</html>
